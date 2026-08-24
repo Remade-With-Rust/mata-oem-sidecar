@@ -1,0 +1,22 @@
+[package]
+name = "hardware-deployer-alloc"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "The single seam through which every hardware-deployer deliverable adopts rusty_alloc."
+publish = false
+
+[lib]
+crate-type = ["rlib"]
+
+[lints]
+workspace = true
+
+[dependencies]
+rusty_alloc-api = { workspace = true }
+rusty_alloc = { workspace = true }
+
+[features]
+default = []
+secure = ["rusty_alloc-api/secure", "rusty_alloc/secure"]

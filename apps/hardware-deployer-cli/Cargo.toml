@@ -1,0 +1,36 @@
+[package]
+name = "hardware-deployer-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "mata-oem-sidecar / factory CLI. ShortLived rusty_alloc."
+publish = false
+
+[[bin]]
+name = "mhd"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[features]
+default = []
+compress = ["hardware-deployer-api/compress"]
+media = ["hardware-deployer-api/media"]
+vision = ["hardware-deployer-api/vision"]
+asr = ["hardware-deployer-api/asr"]
+ocr = ["hardware-deployer-api/ocr"]
+vlm = ["hardware-deployer-api/vlm"]
+ffai = ["vision", "asr", "vlm"]
+llm = ["hardware-deployer-api/llm"]
+mesh = ["hardware-deployer-api/mesh"]
+
+[dependencies]
+hardware-deployer-alloc = { workspace = true }
+hardware-deployer-api = { workspace = true }
+hardware-deployer-core = { workspace = true }
+hardware-deployer-identity = { workspace = true }
+hardware-deployer-store = { workspace = true }
+serde_json = { workspace = true }
+hex = { workspace = true }

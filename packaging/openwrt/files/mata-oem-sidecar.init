@@ -1,0 +1,14 @@
+#!/bin/sh /etc/rc.common
+# mata-oem-sidecar — OpenWrt procd unit. Localhost only.
+
+START=99
+USE_PROCD=1
+PROG=/usr/sbin/mata-oem-sidecar
+
+start_service() {
+	procd_open_instance
+	procd_set_param command "$PROG"
+	procd_set_param env MATA_OEM_SIDECAR_API_ADDR=127.0.0.1:4243
+	procd_set_param respawn
+	procd_close_instance
+}

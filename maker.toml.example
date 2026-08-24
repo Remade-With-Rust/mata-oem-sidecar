@@ -1,0 +1,15 @@
+# Maker profile dropped next to the sidecar. Identity is a DID, not a vendor string.
+
+maker_did = "did:mata:REPLACE_WITH_SELF_CERTIFYING_DID"
+model = "nas-4bay"
+
+# Optional payloads. Default build is identity + store + alloc only.
+# features = ["mesh"]
+# features = ["compress"]
+# features = ["media"]          # remade_ffmpeg_rs (rff), no nasm
+# features = ["vision"]         # FFAI Diana — detect + depth; camera + weights to go ready
+# features = ["asr"]            # FFAI Mercury — ASR + TTS; fetch off, ship your own weights
+# features = ["vlm"]            # FFAI Argus — SmolVLM caption; fetch off, ship your own weights
+# features = ["ffai"]           # Diana + Mercury + Argus together
+# features = ["ocr"]            # FFAI Carmenta
+# llm is reserved (mistral.rs behind a ChatEngine seam, not wired)

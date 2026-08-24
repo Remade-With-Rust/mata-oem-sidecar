@@ -1,0 +1,18 @@
+[package]
+name = "hardware-deployer-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Edge primitives: DID, CID, provenance, capabilities. No I/O policy, no UI."
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+hex = { workspace = true }
+mid-verify = { workspace = true }
+serde = { workspace = true }
+sha2 = { workspace = true }
+thiserror = { workspace = true }

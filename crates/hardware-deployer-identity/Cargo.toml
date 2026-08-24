@@ -1,0 +1,27 @@
+[package]
+name = "hardware-deployer-identity"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "mID sign-in and capability grants for mata-oem-sidecar nodes."
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+hardware-deployer-core = { workspace = true }
+thiserror = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+mid-verify = { workspace = true }
+mid-signin = { workspace = true }
+mid-issuer = { workspace = true }
+mata-cap = { workspace = true }
+mata-sign = { workspace = true }
+kms-client = { workspace = true }
+p256 = { workspace = true }
+rand_core = { workspace = true }
+sha2 = { workspace = true }
+hex = { workspace = true }

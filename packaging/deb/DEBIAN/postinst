@@ -1,0 +1,7 @@
+#!/bin/sh
+set -e
+if ! getent passwd mata-oem-sidecar >/dev/null; then
+    adduser --system --group --home /var/lib/mata-oem-sidecar --no-create-home mata-oem-sidecar
+fi
+mkdir -p /var/lib/mata-oem-sidecar
+chown mata-oem-sidecar:mata-oem-sidecar /var/lib/mata-oem-sidecar

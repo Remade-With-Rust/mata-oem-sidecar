@@ -1,0 +1,9 @@
+/target
+/mata-oem-sidecar-data
+**/*.rs.bk
+.DS_Store
+Thumbs.db
+*.pdb
+.env
+.env.*
+!*.example

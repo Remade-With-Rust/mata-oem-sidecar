@@ -1,0 +1,10 @@
+Package: mata-oem-sidecar
+Version: 0.1.0
+Section: net
+Priority: optional
+Architecture: amd64
+Maintainer: Remade With Rust <ops@mata.network>
+Description: MATA OEM sidecar
+ Speaks mID and joins the MATA mesh. Vendor OS and product functions stay
+ as they are. Control plane binds 127.0.0.1:4243.
+Depends: adduser

@@ -1,0 +1,68 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/hardware-deployer-alloc",
+    "crates/hardware-deployer-core",
+    "crates/hardware-deployer-identity",
+    "crates/hardware-deployer-store",
+    "crates/hardware-deployer-api",
+    "crates/mata-oem-sidecar",
+    "apps/mata-oem-sidecar",
+    "apps/hardware-deployer-cli",
+]
+
+[workspace.package]
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/Remade-With-Rust/mata-oem-sidecar"
+rust-version = "1.88"
+version = "0.1.0"
+
+[workspace.dependencies]
+hardware-deployer-alloc = { path = "crates/hardware-deployer-alloc" }
+hardware-deployer-core = { path = "crates/hardware-deployer-core" }
+hardware-deployer-identity = { path = "crates/hardware-deployer-identity" }
+hardware-deployer-store = { path = "crates/hardware-deployer-store" }
+hardware-deployer-api = { path = "crates/hardware-deployer-api" }
+mata-oem-sidecar = { path = "crates/mata-oem-sidecar" }
+
+mid-verify = { path = "../mid/mid-verify" }
+mid-signin = { path = "../mid/mid-signin", version = "0.1.1" }
+mid-issuer = { path = "../mid/mid-issuer" }
+mata-sign = { path = "../mid/mata-sign" }
+mata-identity = { path = "../mid/mata-identity" }
+mata-cap = { path = "../mid/mata-cap" }
+kms-client = { path = "../mid/kms-client" }
+p256 = { version = "0.13", default-features = false, features = ["ecdsa", "std"] }
+
+# Only hardware-deployer-alloc may depend on these.
+rusty_alloc-api = { path = "../rusty_alloc/crates/rusty_alloc_api" }
+rusty_alloc = { path = "../rusty_alloc/crates/rusty_alloc" }
+
+# Optional payloads — feature-gated on hardware-deployer-api. Never default.
+# rff is remade_ffmpeg_rs (crates.io `rff` is a different crate).
+rusty_zstd = { path = "../rusty_zstd/crates/rusty_zstd" }
+rff = { path = "../remade_ffmpeg_rs/crates/rff", default-features = false }
+ffai-core = { path = "../FFai/crates/ffai-core" }
+ffai-diana = { path = "../FFai/crates/ffai-diana" }
+ffai-mercury = { path = "../FFai/crates/ffai-mercury", default-features = false }
+ffai-carmenta = { path = "../FFai/crates/ffai-carmenta", default-features = false }
+ffai-argus = { path = "../FFai/crates/ffai-argus", default-features = false }
+
+axum = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["rt", "macros"] }
+tower-http = { version = "0.6", features = ["cors"] }
+sha2 = "0.10"
+hex = "0.4"
+rand_core = { version = "0.6", features = ["getrandom"] }
+argon2 = "0.5"
+getrandom = "0.2"
+spacedb-store = "0.5.2"
+zeroize = { version = "1", features = ["zeroize_derive"] }
+tempfile = "3"
+
+[workspace.lints.rust]
+unsafe_code = "deny"

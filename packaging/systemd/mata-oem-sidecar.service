@@ -1,0 +1,29 @@
+# mata-oem-sidecar. Drop next to the vendor OS; do not replace it.
+
+[Unit]
+Description=MATA OEM sidecar
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/mata-oem-sidecar
+Restart=on-failure
+RestartSec=2
+# Localhost control plane only. Keys stay in this process.
+Environment=MATA_OEM_SIDECAR_API_ADDR=127.0.0.1:4243
+# Uncomment and set for a durable vault. Without both, the daemon uses an ephemeral store.
+# Environment=MATA_OEM_SIDECAR_DATA_DIR=/var/lib/mata-oem-sidecar
+# Environment=MATA_OEM_SIDECAR_VAULT=
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/mata-oem-sidecar
+MemoryDenyWriteExecute=true
+LockPersonality=true
+RestrictSUIDSGID=true
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,51 @@
+[package]
+name = "hardware-deployer-api"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Typed ops over the mata-oem-sidecar Transport seam. API first."
+publish = false
+
+[lints]
+workspace = true
+
+[features]
+default = []
+mesh = []
+compress = ["dep:rusty_zstd"]
+# default-features off: rff's default is h264-asm (needs nasm).
+media = ["dep:rff"]
+# candle is a knowing C exception (onig_sys at build). No model fetch, no CUDA.
+vision = ["dep:ffai-core", "dep:ffai-diana"]
+asr = ["dep:ffai-core", "dep:ffai-mercury"]
+ocr = ["dep:ffai-core", "dep:ffai-carmenta"]
+vlm = ["dep:ffai-core", "dep:ffai-argus"]
+# Convenience: Diana + Mercury + Argus in one cargo feature.
+ffai = ["vision", "asr", "vlm"]
+# Reserved. LLM serving is mistral.rs behind a ChatEngine seam — not wired here.
+llm = []
+
+[dependencies]
+hardware-deployer-core = { workspace = true }
+hardware-deployer-identity = { workspace = true }
+hardware-deployer-store = { workspace = true }
+hex = { workspace = true }
+mata-sign = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+thiserror = { workspace = true }
+rusty_zstd = { workspace = true, optional = true }
+rff = { workspace = true, optional = true }
+ffai-core = { workspace = true, optional = true }
+ffai-diana = { workspace = true, optional = true }
+ffai-mercury = { workspace = true, optional = true, default-features = false }
+ffai-carmenta = { workspace = true, optional = true, default-features = false }
+ffai-argus = { workspace = true, optional = true, default-features = false }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+mdns-sd = "0.13"
+
+[dev-dependencies]
+tempfile = { workspace = true }
