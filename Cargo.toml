@@ -66,3 +66,22 @@ tempfile = "3"
 
 [workspace.lints.rust]
 unsafe_code = "deny"
+
+# libonig removal. This workspace reaches `tokenizers` through the FFAI crates
+# it takes by path, and `candle-core` pins `tokenizers` with
+# `features = ["onig"]` as a non-optional dependency on every non-wasm target --
+# so this build compiles libonig C.
+#
+# `[patch]` is honoured ONLY from the workspace root, so FFAI's own patch block
+# does NOT apply here: a path dependency does not carry its patches with it.
+# This workspace needs its own copy of the same block or the C comes back.
+#
+# `rusty_expressions` is Oniguruma remade in pure Rust; pre-tokenizer output is
+# byte-identical to the onig backend. Two semver-incompatible tokenizers
+# versions are in the graph and one [patch] entry cannot cover both.
+#
+# Drop the 0.23 entry when huggingface/tokenizers#2368 lands; drop the 0.22
+# entry when candle stops hardcoding the onig backend.
+[patch.crates-io]
+tokenizers = { git = "https://github.com/Remade-With-Rust/tokenizers.git", branch = "rusty-expressions-deploy" }
+tokenizers_022 = { package = "tokenizers", git = "https://github.com/Remade-With-Rust/tokenizers.git", branch = "v0.22-rusty-expressions" }
