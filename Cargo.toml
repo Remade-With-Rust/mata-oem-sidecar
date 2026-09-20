@@ -41,7 +41,7 @@ rusty_alloc = { path = "../rusty_alloc/crates/rusty_alloc" }
 
 # Optional payloads — feature-gated on hardware-deployer-api. Never default.
 # rff is remade_ffmpeg_rs (crates.io `rff` is a different crate).
-rusty_zstd = { path = "../rusty_zstd/crates/rusty_zstd" }
+rusty_zstd = "0.2.5"
 rff = { path = "../remade_ffmpeg_rs/crates/rff", default-features = false }
 ffai-core = { path = "../FFai/crates/ffai-core" }
 ffai-diana = { path = "../FFai/crates/ffai-diana" }
