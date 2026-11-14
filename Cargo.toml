@@ -26,13 +26,18 @@ hardware-deployer-store = { path = "crates/hardware-deployer-store" }
 hardware-deployer-api = { path = "crates/hardware-deployer-api" }
 mata-oem-sidecar = { path = "crates/mata-oem-sidecar" }
 
-mid-verify = { path = "../mid/mid-verify" }
-mid-signin = { path = "../mid/mid-signin", version = "0.1.1" }
-mid-issuer = { path = "../mid/mid-issuer" }
-mata-sign = { path = "../mid/mata-sign" }
+# The mID crates come from crates.io, not the sibling ../mid checkout: that
+# checkout's mid-verify compares only `vm.id` in the head-roster check, so it
+# accepts a rostered id carrying a stranger's key. 0.2.1 binds key, type and
+# controller; mid-signin and mata-sign must move with it (they reach the
+# verifier by path there), and mid-issuer/kms-client follow so the types match.
+mid-verify = "0.2.1"
+mid-signin = "0.2.1"
+mid-issuer = "0.2.0"
+mata-sign = "0.2.1"
 mata-identity = { path = "../mid/mata-identity" }
 mata-cap = { path = "../mid/mata-cap" }
-kms-client = { path = "../mid/kms-client" }
+kms-client = "0.2.0"
 p256 = { version = "0.13", default-features = false, features = ["ecdsa", "std"] }
 
 # Only hardware-deployer-alloc may depend on these.
