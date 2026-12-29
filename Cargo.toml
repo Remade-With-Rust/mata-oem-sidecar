@@ -37,7 +37,7 @@ mid-issuer = "0.4.0"
 mata-sign = "0.2.1"
 mata-identity = { path = "../mid/mata-identity" }
 mata-cap = { path = "../mid/mata-cap" }
-kms-client = "0.2.0"
+kms-client = "0.3.1"
 p256 = { version = "0.13", default-features = false, features = ["ecdsa", "std"] }
 
 # Only hardware-deployer-alloc may depend on these.
