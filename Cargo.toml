@@ -31,13 +31,13 @@ mata-oem-sidecar = { path = "crates/mata-oem-sidecar" }
 # accepts a rostered id carrying a stranger's key. 0.2.1 binds key, type and
 # controller; mid-signin and mata-sign must move with it (they reach the
 # verifier by path there), and mid-issuer/kms-client follow so the types match.
-mid-verify = "0.2.1"
-mid-signin = "0.2.1"
-mid-issuer = "0.2.0"
-mata-sign = "0.2.1"
+mid-verify = "0.4.0"
+mid-signin = "0.4.0"
+mid-issuer = "0.4.0"
+mata-sign = "0.3.1"
 mata-identity = { path = "../mid/mata-identity" }
 mata-cap = { path = "../mid/mata-cap" }
-kms-client = "0.2.0"
+kms-client = "0.3.1"
 p256 = { version = "0.13", default-features = false, features = ["ecdsa", "std"] }
 
 # Only hardware-deployer-alloc may depend on these.
@@ -65,7 +65,7 @@ hex = "0.4"
 rand_core = { version = "0.6", features = ["getrandom"] }
 argon2 = "0.5"
 getrandom = "0.2"
-spacedb-store = "0.5.2"
+spacedb-store = "0.8.1"
 zeroize = { version = "1", features = ["zeroize_derive"] }
 tempfile = "3"
 
