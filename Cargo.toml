@@ -32,7 +32,7 @@ mata-oem-sidecar = { path = "crates/mata-oem-sidecar" }
 # controller; mid-signin and mata-sign must move with it (they reach the
 # verifier by path there), and mid-issuer/kms-client follow so the types match.
 mid-verify = "0.4.0"
-mid-signin = "0.2.1"
+mid-signin = "0.4.0"
 mid-issuer = "0.2.0"
 mata-sign = "0.2.1"
 mata-identity = { path = "../mid/mata-identity" }
